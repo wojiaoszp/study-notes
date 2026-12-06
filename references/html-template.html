@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【主题】学习笔记</title>
+<!--
+  模板使用说明（产出笔记时删除本注释块）：
+  · CSS 和底部 <script> 全套来自实战验证的 Pandas Series 笔记，不要改动
+  · 组件库：
+      .toc + .toc a        目录侧栏（a 的 href 对应 h2 的 id，脚本自动高亮当前章）
+      .h2num               章节号徽章，套在 <h2> 里
+      .tblwrap > table     示例三列表 / 速查表
+      .codecard > pre.code 代码卡（语法高亮用 span，见下方图例）
+      .out                 输出块，右上角 .out-tag 写"输出"
+      .codecard.supp       补充卡（虚线框），label 写"补充：XXX"，输出用 .out.supp-out，
+                           out-tag 写"补充输出"——专放 notebook 没显示、补跑得到的结果
+      .callout warn/info   ⚠ 注意 / 💡 说明，句式："原笔记写的是 X……已修正"
+      .endmark             文末"完"
+  · 代码高亮 span 图例：
+      tk-c 注释（灰斜体）  tk-s 字符串（绿）  tk-k 关键字（紫，含 True/False）
+      tk-b 内建（蓝，print/sum/range…）  tk-n 数字（橙）
+      pre 内不要用真实 < > &，一律 &lt; &gt; &amp;
+  · 更新已有 HTML 笔记时：新方法三处同步（概念章节示例、总览表、速查总表），
+    开头的"本文内容概览"表也要同步；编辑用精确 old_string 匹配
+-->
+<style>
+:root {
+  --bg: #f5f6fa;
+  --card: #ffffff;
+  --ink: #2b2f3a;
+  --muted: #6b7280;
+  --accent: #3b5bdb;
+  --accent-soft: #edf0fe;
+  --line: #e3e6ee;
+  --code-bg: #282c34;
+  --code-ink: #abb2bf;
+  --warn-bg: #fff8e8;
+  --warn-line: #f2c14e;
+  --info-bg: #eef4ff;
+  --info-line: #7ea1f4;
+  --tip-bg: #e8f6ee;
+  --tip-line: #58b98a;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.75;
+  font-size: 15.5px;
+}
+code, pre, .demo-tbl {
+  font-family: "Cascadia Code", Consolas, "JetBrains Mono", monospace;
+}
+code {
+  background: #eef0f5;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 6px;
+  font-size: 0.9em;
+  color: #3d4666;
+  word-break: break-all;
+}
+.layout { display: flex; max-width: 1280px; margin: 0 auto; }
+.toc {
+  width: 236px; flex: none; position: sticky; top: 0;
+  height: 100vh; overflow-y: auto; padding: 28px 10px 40px 18px;
+  border-right: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.toc-title { font-weight: 700; color: var(--muted); letter-spacing: .12em; margin: 4px 8px 12px; }
+.toc a {
+  display: block; padding: 5px 10px; margin: 1px 0; border-radius: 7px;
+  color: var(--muted); text-decoration: none; border-left: 3px solid transparent;
+}
+.toc a:hover { background: var(--accent-soft); color: var(--accent); }
+.toc a.active { color: var(--accent); background: var(--accent-soft); border-left-color: var(--accent); font-weight: 600; }
+.content { flex: 1; min-width: 0; padding: 40px 46px 90px; max-width: 900px; margin: 0 auto; }
+h1 {
+  font-size: 30px; margin: 6px 0 4px; letter-spacing: .01em;
+  border-bottom: 3px solid var(--accent); padding-bottom: 14px;
+}
+h1 .sub { display: block; font-size: 13px; color: var(--muted); font-weight: 400; margin-top: 10px; letter-spacing: .05em; }
+.lead-meta { color: var(--muted); font-size: 13px; margin-top: 0; }
+h2 {
+  margin: 54px 0 16px; font-size: 22px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--line); scroll-margin-top: 20px;
+}
+.h2num {
+  display: inline-block; color: #fff; background: var(--accent);
+  border-radius: 8px; font-size: 14px; padding: 1px 10px; margin-right: 12px;
+  vertical-align: 2px;
+}
+h2.no-toc { margin-top: 26px; font-size: 20px; }
+h3 { margin: 30px 0 10px; font-size: 17px; color: #1f2430; }
+h3::before { content: "▸ "; color: var(--accent); }
+p { margin: 12px 0; }
+
+.tblwrap { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 14px; }
+th {
+  background: var(--accent-soft); color: #2c3566; text-align: left;
+  padding: 9px 12px; border: 1px solid #d5dcf5; white-space: nowrap;
+}
+td { padding: 8px 12px; border: 1px solid var(--line); vertical-align: top; }
+tbody tr:nth-child(even) { background: #fafbfe; }
+tbody tr:hover { background: var(--accent-soft); }
+td code { white-space: nowrap; }
+
+.codecard { margin: 18px 0; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(20,26,50,.08); }
+.codecard-label {
+  background: #21252b; color: #8b93a7; font-size: 12px; padding: 6px 14px;
+  font-family: "Cascadia Code", Consolas, monospace; letter-spacing: .06em;
+}
+pre.code {
+  margin: 0; background: var(--code-bg); color: var(--code-ink);
+  padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.7;
+}
+.tk-c { color: #5f6a86; font-style: italic; }
+.tk-s { color: #98c379; }
+.tk-k { color: #c678dd; }
+.tk-b { color: #61afef; }
+.tk-n { color: #d19a66; }
+.out { background: #f3f4f8; border-top: 1px dashed #c8ccd8; position: relative; }
+.out-tag {
+  position: absolute; top: 8px; right: 12px; font-size: 11px; color: #97a0b5;
+  letter-spacing: .15em;
+}
+.out pre {
+  margin: 0; padding: 12px 16px; overflow-x: auto; font-size: 13.5px;
+  line-height: 1.65; color: #3a4152;
+}
+.codecard.supp { outline: 2px dashed #b9c4e8; outline-offset: -2px; }
+.supp-label { background: #323a5e; color: #aebcf3; }
+.out.supp-out { background: #f4f5fc; }
+
+.callout {
+  display: flex; gap: 10px; align-items: flex-start;
+  margin: 16px 0; padding: 12px 16px 12px 14px; border-radius: 9px;
+  font-size: 14px; border: 1px solid; border-left-width: 4px;
+}
+.callout-icon { flex: none; margin-top: 1px; }
+.callout-name { flex: none; font-weight: 700; margin-right: 2px; }
+.callout.warn { background: var(--warn-bg); border-color: var(--warn-line); border-left-color: var(--warn-line); }
+.callout.info { background: var(--info-bg); border-color: var(--info-line); border-left-color: var(--info-line); }
+.callout.tip  { background: var(--tip-bg);  border-color: var(--tip-line);  border-left-color: var(--tip-line); }
+.callout code { background: rgba(255,255,255,.75); }
+
+.endmark {
+  margin-top: 70px; padding-top: 18px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 12.5px; text-align: center; letter-spacing: .3em;
+}
+@media (max-width: 1100px) {
+  .toc { display: none; }
+  .content { padding: 26px 20px 70px; }
+}
+@media print {
+  .toc { display: none; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc">
+  <div class="toc-title">目录</div>
+  <a href="#what"><span>1 【主题】是什么</span></a><a href="#create"><span>2 【基本用法】</span></a><a href="#cases"><span>3 综合案例</span></a><a href="#cheatsheet"><span>4 全部方法速查总表</span></a>
+</nav>
+<main class="content">
+<h1>【主题】学习笔记<span class="sub">来源：【素材文件名】 · 整理思路：概念先讲、案例后综合、速查表收尾</span></h1>
+
+<!-- 概览表：紧跟标题，两列"章节|内容"；更新笔记时这里也要同步 -->
+<h2 id="overview-top" class="no-toc">本文内容概览</h2>
+<div class="tblwrap"><table><thead><tr><th>章节</th><th>内容</th></tr></thead><tbody><tr><td>1 【主题】是什么</td><td>【定位、对比、适用场景】</td></tr><tr><td>2 【基本用法】</td><td>【创建 / 属性 / 取值 / 方法分组】</td></tr><tr><td>3 综合案例</td><td>【案例名列举】</td></tr><tr><td>4 全部方法速查总表</td><td>全文方法和属性按类别汇总</td></tr></tbody></table></div>
+
+<h2 id="what"><span class="h2num">1</span>【主题】是什么</h2>
+<p><b>【主题】</b>是【一句话定义：本质 + 用来干什么】。</p>
+<p>和【相邻概念】对比：</p>
+<div class="tblwrap"><table><thead><tr><th></th><th>【概念 A】</th><th>【概念 B】</th><th>【主题】</th></tr></thead><tbody><tr><td>【能力 1】</td><td>✗</td><td>✗</td><td>✓ <code>【写法】</code></td></tr><tr><td>【能力 2】</td><td>✗</td><td>✓</td><td>✓</td></tr></tbody></table></div>
+
+<h2 id="create"><span class="h2num">2</span>【基本用法】</h2>
+<h3>2.1 【小节名】</h3>
+<p>【一两句人话引入】：</p>
+<div class="codecard"><pre class="code"><code><span class="tk-k">import</span> 【模块】 <span class="tk-k">as</span> 【简称】
+s=【代码】
+<span class="tk-b">print</span>(s)<span class="tk-c">#注释修正错别字，但不改写原思路</span></code></pre><div class="out"><div class="out-tag">输出</div><pre>【实跑输出，逐行核对】</pre></div></div>
+<div class="callout warn"><span class="callout-icon">⚠</span><span class="callout-name">注意</span><div>【容易踩的坑，点破为什么】。原笔记如有错误写法，这里写明"原笔记写的是 X……已修正"。</div></div>
+<h3>2.2 【方法分组小节】</h3>
+<p>【分组的人话总起，如"这一组方法负责 XXX"】：</p>
+<div class="tblwrap"><table><thead><tr><th>写法</th><th>作用</th><th>说明</th></tr></thead><tbody><tr><td><code>s.【方法一】()</code></td><td>【干什么】</td><td>【一句大白话，如"清点库存"】</td></tr><tr><td><code>s.【方法二】()</code></td><td>【干什么】</td><td>【坑 / 默认行为】</td></tr></tbody></table></div>
+<div class="codecard supp"><div class="codecard-label supp-label">补充：【notebook 里没显示、补跑的内容】</div><pre class="code"><code><span class="tk-b">print</span>(s.【方法】())<span class="tk-c">#Jupyter 只显示单元格最后一个表达式，这行要用 print 才看得到</span></code></pre><div class="out supp-out"><div class="out-tag">补充输出</div><pre>【实跑的补充输出】</pre></div></div>
+<div class="callout info"><span class="callout-icon">💡</span><span class="callout-name">说明</span><div>【环境规则 / 结果解读，如"count 是 5 不是 7——统计自动跳过缺失值"】。</div></div>
+
+<h2 id="cases"><span class="h2num">3</span>综合案例</h2>
+<h3>3.1 【案例名】</h3>
+<div class="codecard"><pre class="code"><code><span class="tk-s">"""</span>
+<span class="tk-s">【案例需求原文，保留题面】</span>
+<span class="tk-s">"""</span>
+【完整代码，交叉引用前文：完整过程：概念A（2.1）→ 概念B（2.2）】</code></pre><div class="out"><div class="out-tag">输出</div><pre>【实跑输出，含中文对齐逐字符保真】</pre></div></div>
+<div class="callout info"><span class="callout-icon">💡</span><span class="callout-name">说明</span><div>【案例的拆解：关键一步怎么work的、哪个数字怎么来的】。</div></div>
+
+<h2 id="cheatsheet"><span class="h2num">4</span>全部方法速查总表</h2>
+<p>全文用到的方法和属性，按类别汇总。示例统一用【声明一个贯穿全文的示例变量】。</p>
+<h3>【类别一】</h3>
+<div class="tblwrap"><table><thead><tr><th>写法</th><th>说明</th><th>示例结果</th></tr></thead><tbody><tr><td><code>s.【方法一】()</code></td><td>【一句人话】</td><td>【结果】</td></tr><tr><td><code>s.【属性】</code></td><td>【一句人话】</td><td>【结果】</td></tr></tbody></table></div>
+<h3>【类别二】</h3>
+<div class="tblwrap"><table><thead><tr><th>写法</th><th>说明</th></tr></thead><tbody><tr><td><code>s.【方法三】()</code></td><td>【默认行为 / 参数】</td></tr></tbody></table></div>
+<div class="endmark">完</div>
+</main>
+</div>
+
+<script>
+(function () {
+  var links = document.querySelectorAll('.toc a');
+  var map = {};
+  links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        links.forEach(function (a) { a.classList.remove('active'); });
+        var a = map[en.target.id];
+        if (a) a.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-15% 0px -70% 0px' });
+  document.querySelectorAll('h2[id]').forEach(function (h) { obs.observe(h); });
+})();
+</script>
+</body>
+</html>
