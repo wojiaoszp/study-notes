@@ -36,16 +36,16 @@
 Windows（PowerShell）：
 
 ```powershell
-git clone https://github.com/wojiaoszp/claude-skill-study-notes.git
-Copy-Item -Recurse claude-skill-study-notes "$env:USERPROFILE\.claude\skills\study-notes"
+git clone https://github.com/wojiaoszp/claude-skill-study-notes.git "$env:USERPROFILE\.claude\skills\study-notes"
 ```
 
 macOS / Linux：
 
 ```bash
-git clone https://github.com/wojiaoszp/claude-skill-study-notes.git
-cp -r claude-skill-study-notes ~/.claude/skills/study-notes
+git clone https://github.com/wojiaoszp/claude-skill-study-notes.git ~/.claude/skills/study-notes
 ```
+
+以后想更新：`git -C ~/.claude/skills/study-notes pull`（Windows 把 `~` 换成 `$env:USERPROFILE`）。
 
 装好后对 Claude 说这些话即可触发：
 
