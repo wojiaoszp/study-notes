@@ -1,8 +1,8 @@
-# study-notes — 学习笔记整理 Skill for Claude Code
+# study-notes — 学习笔记整理 Skill
 
 > **思路先行，格式只是载体。**
 
-一个 [Claude Code](https://docs.claude.com/en/docs/claude-code) skill：把**任意格式**的学习素材整理成**结构化学习笔记**，输出格式任意。
+一个适配**任意 AI 编程助手**的 skill（Claude Code / Cursor / Cline / Codex CLI 皆可，也可手动执行）：把**任意格式**的学习素材整理成**结构化学习笔记**，输出格式任意。
 
 ## 它能做什么
 
@@ -31,23 +31,25 @@
 | 7 | 输出必须真实 | 每个输出实跑核对，没跑过的不许写 |
 | 8 | 速查总表收尾 | 四列大表按类别汇总，复习时只看最后一章 |
 
-## 安装
+## 安装与使用
 
-Windows（PowerShell）：
+`SKILL.md` 是标准 Agent Skills 格式（Markdown + frontmatter），**不绑定特定工具**：
 
-```powershell
-git clone https://github.com/wojiaoszp/claude-skill-study-notes.git "$env:USERPROFILE\.claude\skills\study-notes"
-```
+- **Claude Code 等支持 skills 目录的助手**——克隆到 skills 目录即自动触发：
+  ```powershell
+  # Windows (PowerShell)
+  git clone https://github.com/wojiaoszp/study-notes.git "$env:USERPROFILE\.claude\skills\study-notes"
+  ```
+  ```bash
+  # macOS / Linux
+  git clone https://github.com/wojiaoszp/study-notes.git ~/.claude/skills/study-notes
+  ```
+  以后想更新：`git -C ~/.claude/skills/study-notes pull`（Windows 把 `~` 换成 `$env:USERPROFILE`）
+- **其他 AI 编程助手**（Cursor / Cline / Codex CLI 等）：把 [SKILL.md](SKILL.md) 的内容
+  放进项目规则或系统提示，同样生效
+- **不用 AI**：按下方「工作流」手动执行也完全可行
 
-macOS / Linux：
-
-```bash
-git clone https://github.com/wojiaoszp/claude-skill-study-notes.git ~/.claude/skills/study-notes
-```
-
-以后想更新：`git -C ~/.claude/skills/study-notes pull`（Windows 把 `~` 换成 `$env:USERPROFILE`）。
-
-装好后对 Claude 说这些话即可触发：
+装好后对你的 AI 助手说这些话即可触发：
 
 - "把 xx 整理成学习笔记"
 - "按之前的思路更新笔记"
